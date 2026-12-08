@@ -1,0 +1,28 @@
+{
+  "val_fold": 0,
+  "patient_grouped_val": {
+    "mean_macro_f1": 0.4841,
+    "exp_macro_f1": 0.5432,
+    "icm_macro_f1": 0.4149,
+    "te_macro_f1": 0.4942,
+    "exp_qwk": 0.8123,
+    "icm_qwk": 0.2899,
+    "te_qwk": 0.2993,
+    "imp_auc_roc": 0.5006,
+    "imp_ece": 0.1173
+  },
+  "consortium_gold_300": {
+    "mean_macro_f1": 0.6176,
+    "exp_macro_f1": 0.5849,
+    "icm_macro_f1": 0.6526,
+    "te_macro_f1": 0.6154,
+    "exp_qwk": 0.8618,
+    "icm_qwk": 0.5663,
+    "te_qwk": 0.5379,
+    "imp_auc_roc": 0.7031,
+    "imp_ece": 0.0531
+  },
+  "onnx_p99_cpu_latency_ms": 34.26,
+  "checkpoint_path": "ml\\checkpoints\\stage1_efficientnet_b3.pt",
+  "onnx_path": "ml\\artifacts\\stage1_efficientnet_b3.onnx"
+}
