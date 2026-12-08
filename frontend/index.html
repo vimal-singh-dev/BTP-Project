@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1923">
+  <meta name="description" content="A research prototype for simulated incubator telemetry and image intake.">
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <title>Embryology AI | Lab Monitor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="/" aria-label="Embryology AI home"><span class="brand-mark">e<span>·</span></span><span>embryology<span class="brand-sub">RESEARCH LAB</span></span></a>
+      <div class="nav-label">WORKSPACE</div>
+      <a class="nav-item active" href="#overview"><span class="nav-icon">◫</span>Overview</a>
+      <a class="nav-item" href="#telemetry"><span class="nav-icon">⌁</span>Incubator monitor</a>
+      <a class="nav-item" href="#intake"><span class="nav-icon">▧</span>Image intake</a>
+      <div class="side-bottom"><div class="status-card"><span class="pulse"></span><div><strong>Simulation active</strong><small>Local demonstration</small></div></div><p>Embryology AI <span>v0.1.0</span></p></div>
+    </aside>
+
+    <main id="overview">
+      <header class="topbar"><div class="breadcrumb">Workspace <span>/</span> Overview</div><div class="top-actions"><span class="local-badge"><i></i> LOCAL INSTANCE</span><div class="avatar" aria-label="Research workspace">R</div></div></header>
+      <div class="content">
+        <section class="page-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span>RESEARCH PROTOTYPE <span class="slash">/</span> SIMULATION MODE</div><h1>Incubator overview</h1><p>Observe simulated environmental readings and validate the image intake pipeline.</p></div><div class="updated"><span class="live-dot"></span><span id="last-updated">Waiting for readings</span></div></section>
+
+        <section class="metrics" id="metrics" aria-label="Latest incubator readings">
+          <article class="metric-card"><div class="metric-top"><span class="metric-name">Temperature</span><span class="metric-symbol temp-symbol">°C</span></div><strong class="metric-value">—</strong><div class="metric-foot"><span>Target range</span><span>36.9–37.1 °C</span></div></article>
+          <article class="metric-card"><div class="metric-top"><span class="metric-name">Carbon dioxide</span><span class="metric-symbol co2-symbol">CO₂</span></div><strong class="metric-value">—</strong><div class="metric-foot"><span>Target range</span><span>5.5–6.5 %</span></div></article>
+          <article class="metric-card"><div class="metric-top"><span class="metric-name">Oxygen</span><span class="metric-symbol o2-symbol">O₂</span></div><strong class="metric-value">—</strong><div class="metric-foot"><span>Target range</span><span>4.5–5.5 %</span></div></article>
+          <article class="metric-card"><div class="metric-top"><span class="metric-name">Humidity</span><span class="metric-symbol hum-symbol">RH</span></div><strong class="metric-value">—</strong><div class="metric-foot"><span>Target range</span><span>80–100 %</span></div></article>
+        </section>
+
+        <section class="panel chart-panel" id="telemetry"><div class="panel-heading"><div><div class="section-kicker">LIVE TELEMETRY</div><h2>Environmental trends</h2><p>Simulated sensor readings over time</p></div><label class="scenario-label">Fault scenario<select id="fault"><option value="clear">Normal operation</option><option value="thermal_drift">Gradual thermal drift</option><option value="door_open">Door open excursion</option><option value="co2_drop">CO₂ regulator drop</option><option value="sensor_flatline">Temperature sensor fault</option></select></label></div><div class="chart-area"><canvas id="chart" aria-label="Chart of simulated temperature, carbon dioxide, and oxygen readings"></canvas><div id="chart-empty" class="chart-empty">Waiting for telemetry data…</div></div><div class="chart-footer"><div class="legend"><span><i class="line-temp"></i>Temperature</span><span><i class="line-co2"></i>CO₂</span><span><i class="line-o2"></i>O₂</span></div><span class="chart-note">Last <b id="reading-count">0</b> readings <span class="separator">·</span> refreshes every 2 sec</span></div></section>
+
+        <section class="lower-grid"><div class="panel alerts-panel"><div class="panel-heading compact"><div><div class="section-kicker">EVENT LOG</div><h2>Recent alerts</h2></div><span id="alert-count" class="count-badge">0</span></div><div id="alerts" class="alerts-list"><div class="empty-state"><span class="empty-icon">✓</span><div><strong>All clear</strong><p>No alerts recorded yet.</p></div></div></div></div>
+
+          <div class="panel intake-panel" id="intake"><div class="panel-heading compact"><div><div class="section-kicker">IMAGE INTAKE</div><h2>Validate a sample image</h2></div><span class="safe-tag">DEMO ONLY</span></div><p class="intake-copy">Check that an image can be received and decoded. No model inference or embryo grading is performed.</p><form id="upload"><label class="dropzone" for="image-file"><span class="upload-icon">↑</span><strong>Choose an image to validate</strong><span>PNG, JPEG or WebP · up to 12 MB</span><input id="image-file" type="file" name="image" accept="image/png,image/jpeg,image/webp" required></label><div class="upload-actions"><span id="file-name">No file selected</span><button id="upload-button" type="submit"><span>Validate image</span><span aria-hidden="true">→</span></button></div></form><div id="result" class="upload-result" role="status" aria-live="polite"></div></div></section>
+
+        <footer class="disclaimer"><span class="info-icon">i</span><p><strong>Research prototype only.</strong> Sensor values are simulated. Image intake validates file integrity only. This application is not a medical device and does not support clinical decisions.</p></footer>
+      </div>
+    </main>
+  </div>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
