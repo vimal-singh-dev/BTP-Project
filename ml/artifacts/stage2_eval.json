@@ -1,0 +1,32 @@
+{
+  "val_fold": 0,
+  "seq_len": 16,
+  "patient_grouped_val": {
+    "mean_macro_f1": 0.4927,
+    "exp_macro_f1": 0.5552,
+    "icm_macro_f1": 0.4368,
+    "te_macro_f1": 0.486,
+    "exp_qwk": 0.8475,
+    "icm_qwk": 0.3324,
+    "te_qwk": 0.4401,
+    "imp_auc_roc": 0.4619,
+    "imp_ece": 0.2626,
+    "mk_mae_hours": 13.959
+  },
+  "consortium_gold_300": {
+    "mean_macro_f1": 0.6445,
+    "exp_macro_f1": 0.5862,
+    "icm_macro_f1": 0.6585,
+    "te_macro_f1": 0.6888,
+    "exp_qwk": 0.8857,
+    "icm_qwk": 0.5653,
+    "te_qwk": 0.7,
+    "imp_auc_roc": 0.8948,
+    "imp_ece": 0.1073,
+    "mk_mae_hours": 14.806
+  },
+  "onnx_p99_sequence_cpu_latency_ms": 2118.24,
+  "onnx_per_frame_ms": 132.39,
+  "checkpoint_path": "ml\\checkpoints\\stream_a_hybrid.pt",
+  "onnx_path": "ml\\artifacts\\stream_a_hybrid.onnx"
+}
