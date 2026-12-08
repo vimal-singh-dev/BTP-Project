@@ -4,4 +4,10 @@ __pycache__/
 *.py[cod]
 backend/db/*.sqlite3
 backend/.pytest_cache/
+.pytest_cache/
 .env
+data/
+*.zip
+*.tar.gz
+ml/checkpoints/*.pt
+ml/checkpoints/*.pth

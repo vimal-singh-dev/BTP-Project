@@ -1,0 +1,31 @@
+{
+  "mu_val": 0.621822,
+  "sigma_val": 0.088402,
+  "tau_alert": 0.887027,
+  "nominal_false_alarm_rate_pct": 0.0,
+  "overall_pr_auc": 0.9762,
+  "overall_roc_auc": 0.9576,
+  "p99_inference_latency_ms": 1.011,
+  "fault_breakdown": {
+    "thermal_drift": {
+      "pr_auc": 0.8882,
+      "roc_auc": 0.8029,
+      "steps_to_detect": 68
+    },
+    "door_open": {
+      "pr_auc": 1.0,
+      "roc_auc": 1.0,
+      "steps_to_detect": 1
+    },
+    "co2_drop": {
+      "pr_auc": 1.0,
+      "roc_auc": 1.0,
+      "steps_to_detect": 1
+    },
+    "sensor_flatline": {
+      "pr_auc": 1.0,
+      "roc_auc": 1.0,
+      "steps_to_detect": 1
+    }
+  }
+}
