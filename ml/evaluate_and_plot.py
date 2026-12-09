@@ -33,7 +33,7 @@ CHART_DIR.mkdir(parents=True, exist_ok=True)
 
 
 def plot_dataset_pie_charts(df: pd.DataFrame) -> None:
-    fig, axes = plt.subplots(1, 3, figsize=(13.5, 4.3), dpi=200)
+    fig, axes = plt.subplots(1, 3, figsize=(13.5, 4.3), dpi=350)
     colors = ["#168b78", "#3b82f6", "#f59e0b", "#ef4444", "#8b5cf6"]
 
     # 1. Expansion Grade Distribution
@@ -74,12 +74,12 @@ def plot_dataset_pie_charts(df: pd.DataFrame) -> None:
     axes[2].set_title("Clinical Implantation Outcome (N=754)", fontsize=10.5, fontweight="bold")
 
     plt.tight_layout()
-    plt.savefig(CHART_DIR / "fig_dataset_pie.png", bbox_inches="tight")
+    plt.savefig(CHART_DIR / "fig_dataset_pie.png", dpi=350, bbox_inches="tight")
     plt.close(fig)
 
 
 def plot_confusion_heatmaps(exp_t, exp_p, icm_t, icm_p, te_t, te_p) -> None:
-    fig, axes = plt.subplots(1, 3, figsize=(14.0, 4.3), dpi=200)
+    fig, axes = plt.subplots(1, 3, figsize=(14.0, 4.3), dpi=350)
     specs = [
         ("Expansion (EXP 1–5)", exp_t, exp_p, ["1", "2", "3", "4", "5"], [0, 1, 2, 3, 4]),
         ("Inner Cell Mass (ICM)", icm_t, icm_p, ["A", "B", "C"], [0, 1, 2]),
@@ -103,12 +103,12 @@ def plot_confusion_heatmaps(exp_t, exp_p, icm_t, icm_p, te_t, te_p) -> None:
                 txt_col = "white" if cm_norm[r, c] > 0.55 else "black"
                 ax.text(c, r, val_txt, ha="center", va="center", color=txt_col, fontsize=7.5)
     fig.colorbar(im, ax=axes.ravel().tolist(), shrink=0.82, label="Row-Normalized Recall")
-    plt.savefig(CHART_DIR / "fig_stream_a_heatmap.png", bbox_inches="tight")
+    plt.savefig(CHART_DIR / "fig_stream_a_heatmap.png", dpi=350, bbox_inches="tight")
     plt.close(fig)
 
 
 def plot_roc_and_metrics(imp_t_s1, imp_p_s1, imp_t_s2, imp_p_s2, s1_m, s2_m) -> None:
-    fig, axes = plt.subplots(1, 2, figsize=(11.5, 4.4), dpi=200)
+    fig, axes = plt.subplots(1, 2, figsize=(11.5, 4.4), dpi=350)
 
     # ROC Curve
     m1 = imp_t_s1 >= 0
@@ -144,7 +144,7 @@ def plot_roc_and_metrics(imp_t_s1, imp_p_s1, imp_t_s2, imp_p_s2, s1_m, s2_m) -> 
     axes[1].grid(axis="y", alpha=0.25)
 
     plt.tight_layout()
-    plt.savefig(CHART_DIR / "fig_stream_a_roc_comparison.png", bbox_inches="tight")
+    plt.savefig(CHART_DIR / "fig_stream_a_roc_comparison.png", dpi=350, bbox_inches="tight")
     plt.close(fig)
 
 
@@ -154,7 +154,7 @@ def plot_stream_b_and_efficiency(latencies: dict[str, dict[str, float]]) -> None
     streams = generate_fault_test_streams(dt_seconds=10.0, seed=123)
 
     # Plot thermal drift & door_open reconstruction error
-    fig, axes = plt.subplots(1, 2, figsize=(12.2, 4.3), dpi=200)
+    fig, axes = plt.subplots(1, 2, figsize=(12.2, 4.3), dpi=350)
     for ax, fname, title in [
         (axes[0], "door_open", "Door-Open Excursion: AE Error (e_k)"),
         (axes[1], "thermal_drift", "Gradual Thermal Drift: AE Error (e_k)"),
@@ -176,11 +176,11 @@ def plot_stream_b_and_efficiency(latencies: dict[str, dict[str, float]]) -> None
         ax.grid(alpha=0.25)
 
     plt.tight_layout()
-    plt.savefig(CHART_DIR / "fig_stream_b_detection.png", bbox_inches="tight")
+    plt.savefig(CHART_DIR / "fig_stream_b_detection.png", dpi=350, bbox_inches="tight")
     plt.close(fig)
 
     # Efficiency & Latency Heatmap
-    fig, ax = plt.subplots(figsize=(9.0, 3.8), dpi=200)
+    fig, ax = plt.subplots(figsize=(9.0, 3.8), dpi=350)
     comp_names = list(latencies.keys())
     metric_cols = ["P50 Latency (ms)", "P95 Latency (ms)", "P99 Latency (ms)", "Throughput (items/s)"]
     mat = np.array([
@@ -200,7 +200,7 @@ def plot_stream_b_and_efficiency(latencies: dict[str, dict[str, float]]) -> None
             col = "white" if mat_norm[r, c] > 0.6 else "black"
             ax.text(c, r, f"{mat[r, c]:.2f}", ha="center", va="center", color=col, fontsize=9, fontweight="bold")
     plt.tight_layout()
-    plt.savefig(CHART_DIR / "fig_efficiency_heatmap.png", bbox_inches="tight")
+    plt.savefig(CHART_DIR / "fig_efficiency_heatmap.png", dpi=350, bbox_inches="tight")
     plt.close(fig)
 
 

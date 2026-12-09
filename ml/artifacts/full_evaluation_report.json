@@ -1,22 +1,22 @@
 {
   "latencies": {
     "Stream B (LSTM AE ONNX)": {
-      "p50_ms": 0.18,
-      "p95_ms": 0.26,
-      "p99_ms": 0.64,
-      "throughput": 4735.63
+      "p50_ms": 0.22,
+      "p95_ms": 0.69,
+      "p99_ms": 3.29,
+      "throughput": 2834.77
     },
     "Stream A S1 (EffNet-B3 ONNX)": {
-      "p50_ms": 25.52,
-      "p95_ms": 52.86,
-      "p99_ms": 58.21,
-      "throughput": 34.88
+      "p50_ms": 27.53,
+      "p95_ms": 50.25,
+      "p99_ms": 61.22,
+      "throughput": 33.36
     },
     "Stream A S2 (16-Frame ONNX)": {
-      "p50_ms": 1106.5,
-      "p95_ms": 1364.76,
-      "p99_ms": 1369.15,
-      "throughput": 0.86
+      "p50_ms": 1008.77,
+      "p95_ms": 1250.54,
+      "p99_ms": 1272.0,
+      "throughput": 0.94
     }
   },
   "stage2_gold300_prf": {
