@@ -1,0 +1,46 @@
+{
+  "latencies": {
+    "Stream B (LSTM AE ONNX)": {
+      "p50_ms": 0.18,
+      "p95_ms": 0.26,
+      "p99_ms": 0.64,
+      "throughput": 4735.63
+    },
+    "Stream A S1 (EffNet-B3 ONNX)": {
+      "p50_ms": 25.52,
+      "p95_ms": 52.86,
+      "p99_ms": 58.21,
+      "throughput": 34.88
+    },
+    "Stream A S2 (16-Frame ONNX)": {
+      "p50_ms": 1106.5,
+      "p95_ms": 1364.76,
+      "p99_ms": 1369.15,
+      "throughput": 0.86
+    }
+  },
+  "stage2_gold300_prf": {
+    "exp": {
+      "precision": 0.5848,
+      "recall": 0.5974,
+      "f1": 0.5862
+    },
+    "icm": {
+      "precision": 0.6505,
+      "recall": 0.6923,
+      "f1": 0.6585
+    },
+    "te": {
+      "precision": 0.6861,
+      "recall": 0.7153,
+      "f1": 0.6888
+    }
+  },
+  "charts": [
+    "fig_dataset_pie.png",
+    "fig_efficiency_heatmap.png",
+    "fig_stream_a_heatmap.png",
+    "fig_stream_a_roc_comparison.png",
+    "fig_stream_b_detection.png"
+  ]
+}
