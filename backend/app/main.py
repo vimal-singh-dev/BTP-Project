@@ -233,9 +233,54 @@ app = FastAPI(title="Embryology AI Platform", version="0.3.0", lifespan=lifespan
 app.mount("/static", StaticFiles(directory=WEB_PATH), name="static")
 
 
+ALLOWED_DOCS = {
+    "Embryology_AI_Research_Paper.pdf",
+    "BTech_Project_Report_Edited.pdf",
+    "BTP_Presentation_12Slides.pdf",
+    "BTP_Presentation_Script.pdf",
+}
+
+ALLOWED_CHARTS = {
+    "fig_dataset_pie.png",
+    "fig_stream_a_heatmap.png",
+    "fig_stream_a_roc_comparison.png",
+    "fig_stream_b_detection.png",
+    "fig_efficiency_heatmap.png",
+}
+
+
 @app.get("/")
 def home():
+    landing = WEB_PATH / "landing.html"
+    if landing.exists():
+        return FileResponse(landing)
     return FileResponse(WEB_PATH / "index.html")
+
+
+@app.get("/workstation")
+@app.get("/dashboard")
+def workstation():
+    return FileResponse(WEB_PATH / "index.html")
+
+
+@app.get("/api/v1/docs/{doc_name}")
+def get_project_doc(doc_name: str):
+    if doc_name not in ALLOWED_DOCS:
+        raise HTTPException(404, "Document not found")
+    path = ROOT / doc_name
+    if not path.exists():
+        raise HTTPException(404, "Document file missing")
+    return FileResponse(path, media_type="application/pdf")
+
+
+@app.get("/api/v1/charts/{chart_name}")
+def get_evaluation_chart(chart_name: str):
+    if chart_name not in ALLOWED_CHARTS:
+        raise HTTPException(404, "Chart not found")
+    path = ART_DIR / "charts" / chart_name
+    if not path.exists():
+        raise HTTPException(404, "Chart file missing")
+    return FileResponse(path, media_type="image/png")
 
 
 @app.get("/api/health")

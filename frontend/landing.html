@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07101c">
+  <meta name="description" content="Dual-Stream Embryology AI & Predictive Incubator Monitoring Platform — Three.js + ONNX Clinical Decision Support.">
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <title>Embryology AI · Dual-Stream Clinical Decision Support</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/landing.css">
+</head>
+<body>
+  <!-- Sticky Navigation -->
+  <header class="nav-bar">
+    <div class="container nav-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+            <circle cx="12" cy="12" r="9"/><circle cx="11" cy="11" r="3"/><path d="M16.5 7.5a6.5 6.5 0 0 1 0 9"/>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <strong>embryology<span>.ai</span></strong>
+          <small>DUAL-STREAM CDSS</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary sections">
+        <a href="#architecture">Architecture</a>
+        <a href="#benchmarks">Benchmarks</a>
+        <a href="#figures">Research Figures</a>
+        <a href="#resources">Documents &amp; API</a>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="status-pill" id="nav-health-pill">
+          <span class="dot" id="nav-health-dot"></span>
+          <span id="nav-health-text">Connecting…</span>
+        </span>
+        <a href="/workstation" class="btn btn-primary">Open Workstation →</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section with Interactive Three.js Blastocyst & Orbital Telemetry -->
+    <section class="hero">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <div class="hero-eyebrow hero-stagger">
+            <span class="eyebrow-dot"></span>
+            UIET · CSJM UNIVERSITY · CPU ONNX RUNTIME PLATFORM
+          </div>
+          <h1 class="hero-stagger">
+            Automated Blastocyst Grading &amp; <span>Predictive Incubator Safety</span>
+          </h1>
+          <p class="hero-lead hero-stagger">
+            A unified Clinical Decision Support System pairing <strong>EfficientNet-B3 + Bi-LSTM + Grad-CAM</strong> visual morphokinetics (Stream A) with an <strong>Unsupervised LSTM Autoencoder</strong> monitoring 5-channel PID chamber physics (Stream B).
+          </p>
+
+          <div class="hero-actions hero-stagger">
+            <a href="/workstation" class="btn btn-primary btn-lg">Launch Clinical Workstation →</a>
+            <a href="/workstation#inspector" class="btn btn-outline btn-lg">Stream A XAI Inspector</a>
+            <a href="/workstation#telemetry" class="btn btn-ghost btn-lg">Stream B Monitor</a>
+          </div>
+
+          <!-- Interactive 3D Blastocyst Grade Previewer -->
+          <div class="morph-bar hero-stagger">
+            <div class="morph-meta">
+              <span class="mono-label">INTERACTIVE 3D WEBGL BLASTOCYST</span>
+              <span id="morph-caption">Gardner 4AA · Expanded blastocoel, cohesive TE &amp; compact ICM</span>
+            </div>
+            <div class="morph-buttons" role="group" aria-label="Preview Gardner grade in 3D">
+              <button type="button" class="morph-btn active" data-grade="4AA">4AA</button>
+              <button type="button" class="morph-btn" data-grade="5AA">5AA (Hatching)</button>
+              <button type="button" class="morph-btn" data-grade="3AB">3AB</button>
+              <button type="button" class="morph-btn" data-grade="2BC">2BC (Early)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-stage">
+          <div class="stage-frame" id="hero-canvas-wrap">
+            <canvas id="three-canvas" aria-label="Interactive Three.js 3D Blastocyst and Orbital Telemetry"></canvas>
+            <div class="stage-hud-top">
+              <span>THREE.JS WEBGL · DRAG TO ORBIT · SCROLL ZOOM</span>
+              <div class="stage-hud-btns">
+                <button type="button" class="hud-btn" id="btn-explode-3d" aria-pressed="false">Explode Layers</button>
+                <button type="button" class="hud-btn" id="btn-reset-3d">Reset</button>
+              </div>
+            </div>
+            <div class="stage-hud-bottom">
+              <div><small>GARDNER</small><b id="hud-grade">4AA</b></div>
+              <div><small>CHAMBER TEMP</small><b id="hud-temp">37.00 °C</b></div>
+              <div><small>CO₂ LEVEL</small><b id="hud-co2">6.00 %</b></div>
+              <div><small>STREAM B eₖ</small><b id="hud-ek">0.62</b></div>
+            </div>
+            <div id="webgl-fallback" class="webgl-fallback" style="display:none;">
+              <span>3D WebGL Preview Unavailable (Software Mode)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Backend Telemetry & Engine Readiness Strip -->
+    <section class="pulse-strip" aria-label="Live server telemetry">
+      <div class="container pulse-grid">
+        <div class="pulse-item"><span>STREAM A ENGINE</span><strong id="pulse-sa">Loading…</strong></div>
+        <div class="pulse-item"><span>STREAM B SCORER</span><strong id="pulse-sb">Loading…</strong></div>
+        <div class="pulse-item"><span>LIVE TEMPERATURE</span><strong id="pulse-temp">—</strong></div>
+        <div class="pulse-item"><span>LIVE CO₂ / O₂</span><strong id="pulse-gas">—</strong></div>
+        <div class="pulse-item"><span>STREAM B ERROR (eₖ / τ)</span><strong id="pulse-ek">—</strong></div>
+      </div>
+    </section>
+
+    <!-- Dual-Stream Architecture Connected Directly to Modules -->
+    <section id="architecture" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="mono-kicker">DUAL-STREAM SYSTEM ARCHITECTURE</span>
+          <h2>Two Coupled Engines, One Auditable Workstation</h2>
+          <p>Zero-leakage patient-grouped vision modeling coupled with unsupervised physical chamber anomaly detection.</p>
+        </div>
+
+        <div class="arch-grid">
+          <article class="arch-card gsap-card">
+            <div class="arch-badge teal">STREAM A · VISUAL MORPHOKINETICS</div>
+            <h3>EfficientNet-B3 + 2-Layer Bi-LSTM + Attention</h3>
+            <p>Two-stage transfer learning pipeline trained on <strong>2,344 Figshare blastocysts (851 patients)</strong> under strict <code>StratifiedGroupKFold</code> and <strong>389 complete Zenodo TLI trajectories</strong>.</p>
+            <ul class="arch-list">
+              <li><b>Preprocessing Gate:</b> Laplacian blur check (&lt;25.0), Circular Hough / Otsu ROI crop, LAB CLAHE (8×8).</li>
+              <li><b>Multi-Task Heads:</b> Gardner grades (EXP 1–6, ICM A–C, TE A–C), calibrated implantation <i>p</i><sub>imp</sub>, and milestones (<i>t</i><sub>2</sub>–<i>t</i><sub>B</sub>).</li>
+              <li><b>Focal Loss (γ=2.0):</b> Inverse-sqrt weights recover 76% ICM-C and 87% TE-C recall despite 1.7% prevalence.</li>
+              <li><b>Clinical XAI:</b> On-demand Grad-CAM saliency maps, softmax probability bars &amp; human sign-off audit log.</li>
+            </ul>
+            <div class="arch-foot">
+              <a href="/workstation#inspector" class="btn btn-primary">Open Embryo XAI Inspector →</a>
+            </div>
+          </article>
+
+          <article class="arch-card gsap-card">
+            <div class="arch-badge amber">STREAM B · UNSUPERVISED TELEMETRY</div>
+            <h3>LSTM Autoencoder &amp; Dual-Gate Safety Guardrails</h3>
+            <p>Trained strictly on <strong>30 days (259,200 timesteps)</strong> of nominal 10-second PID incubator telemetry across Temperature, CO₂, O₂, Humidity, and Door state.</p>
+            <ul class="arch-list">
+              <li><b>Bottleneck Compression:</b> Sliding window 30×5 → R³² latent vector → reverse-order LSTM reconstruction.</li>
+              <li><b>Calibrated 3σ Threshold:</b> τ<sub>alert</sub> = μ<sub>val</sub> + 3σ<sub>val</sub> = <code>0.887027</code> using squared Frobenius error <i>e</i><sub>k</sub>.</li>
+              <li><b>Dual-Gate Alerting:</b> Triggers on 2 consecutive windows above τ<sub>alert</sub> OR deterministic hard limits &amp; 60s flatline check.</li>
+              <li><b>Sub-Millisecond CPU Serving:</b> Runs in <code>0.22 ms</code> median (<code>1.011 ms</code> p99) via ONNX Runtime + WebSocket push.</li>
+            </ul>
+            <div class="arch-foot">
+              <a href="/workstation#telemetry" class="btn btn-outline">Open Live Fault Simulator →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Verified Benchmarks Hydrated Live from /api/v1/models/metrics -->
+    <section id="benchmarks" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="mono-kicker">HELD-OUT QUANTITATIVE EVALUATION</span>
+          <h2>Verified Experimental Benchmarks</h2>
+          <p>Live-loaded from <code>ml/artifacts/*.json</code> — documenting both Consortium Gold-300 gains and strictly unseen Fold-0 findings.</p>
+        </div>
+
+        <div class="bench-stats-grid">
+          <div class="bench-stat gsap-stat"><span class="stat-label">Gold-300 Mean Macro-F1</span><strong id="bm-macro-f1">0.6445</strong><small>Stage 2 Hybrid (+0.0269 vs S1)</small></div>
+          <div class="bench-stat gsap-stat"><span class="stat-label">Gold-300 Imp AUC-ROC</span><strong id="bm-imp-auc">0.8948</strong><small>Stage 2 vs 0.7031 Stage 1</small></div>
+          <div class="bench-stat gsap-stat"><span class="stat-label">Gold-300 EXP / TE QWK</span><strong id="bm-qwk">0.8857 / 0.7000</strong><small>Quadratic Weighted Kappa</small></div>
+          <div class="bench-stat gsap-stat"><span class="stat-label">Stream B PR-AUC / ROC</span><strong id="bm-sb-auc">0.9762 / 0.9576</strong><small>0.0% Nominal False Alarm Rate</small></div>
+          <div class="bench-stat gsap-stat"><span class="stat-label">Stream B P99 CPU Latency</span><strong id="bm-sb-lat">1.011 ms</strong><small>ONNX CPUExecutionProvider</small></div>
+          <div class="bench-stat gsap-stat"><span class="stat-label">Unseen Fold-0 Imp AUC</span><strong id="bm-f0-auc">0.4619</strong><small>Exposes clinical covariate gap</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Research Figures Gallery -->
+    <section id="figures" class="section">
+      <div class="container">
+        <div class="section-head row-head">
+          <div>
+            <span class="mono-kicker">350-DPI EXPERIMENTAL ARTIFACTS</span>
+            <h2>Evaluation Plots &amp; Confusion Matrices</h2>
+          </div>
+          <div class="fig-tabs" role="tablist" aria-label="Research chart selector">
+            <button type="button" class="fig-tab active" data-chart="fig_stream_a_heatmap.png" data-caption="Stage 2 Normalized Confusion Matrices (Gold-300): 96% EXP1, 90% EXP4, 76% ICM-C, 87% TE-C recall.">Confusion Matrices</button>
+            <button type="button" class="fig-tab" data-chart="fig_stream_a_roc_comparison.png" data-caption="Implantation ROC Curves & Stage 1 vs Stage 2 Benchmark Comparison on Consortium Gold-300.">Implantation ROC</button>
+            <button type="button" class="fig-tab" data-chart="fig_stream_b_detection.png" data-caption="Stream B Reconstruction Error e_k vs. tau_alert = 0.887 across Door-Open (1-step) & Thermal Drift (68-step).">Stream B Detection</button>
+            <button type="button" class="fig-tab" data-chart="fig_dataset_pie.png" data-caption="Figshare Class Imbalance across 2,344 Blastocysts (EXP 4 = 52.7%, ICM C = 1.7%, 34.7% positive HA).">Dataset Balance</button>
+            <button type="button" class="fig-tab" data-chart="fig_efficiency_heatmap.png" data-caption="ONNX Runtime CPU Latency (P50 / P95 / P99) and Throughput across Stream B & Stream A.">ONNX Latency</button>
+          </div>
+        </div>
+
+        <div class="figure-showcase">
+          <img id="active-chart-img" src="/api/v1/charts/fig_stream_a_heatmap.png" alt="Evaluation benchmark plot">
+          <div class="figure-caption" id="active-chart-caption">Stage 2 Normalized Confusion Matrices (Gold-300): 96% EXP1, 90% EXP4, 76% ICM-C, 87% TE-C recall.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Connected Ecosystem Hub: Workstation, Swagger API & Academic PDFs -->
+    <section id="resources" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="mono-kicker">CONNECTED PLATFORM ECOSYSTEM</span>
+          <h2>Launch Workspaces, APIs &amp; Project Documentation</h2>
+          <p>Every operational surface, REST/WebSocket endpoint, and academic deliverable connected in one place.</p>
+        </div>
+
+        <div class="docs-grid">
+          <a href="/workstation" class="doc-card highlight gsap-doc">
+            <span class="doc-tag">LIVE APPLICATION</span>
+            <h3>Clinical CDSS Workstation</h3>
+            <p>Upload blastocysts, inspect Grad-CAM heatmaps, rank transfer queues, sign off to SQLite audit_log, and inject Stream B faults.</p>
+            <span class="doc-link">Open /workstation →</span>
+          </a>
+
+          <a href="/docs" class="doc-card gsap-doc" target="_blank" rel="noopener">
+            <span class="doc-tag">SWAGGER / OPENAPI</span>
+            <h3>FastAPI Interactive Docs</h3>
+            <p>Test REST inference, cycle ranking, XAI retrieval, sign-off, and telemetry endpoints directly from OpenAPI Swagger UI.</p>
+            <span class="doc-link">Open /docs →</span>
+          </a>
+
+          <a href="/api/v1/docs/Embryology_AI_Research_Paper.pdf" class="doc-card gsap-doc" target="_blank" rel="noopener">
+            <span class="doc-tag">IEEE PAPER · 13 PAGES</span>
+            <h3>Research Paper PDF</h3>
+            <p>Full 12-page IEEE manuscript covering dual-stream methodology, benchmarks, FMEA, and attached plagiarism report (Page 13).</p>
+            <span class="doc-link">View PDF →</span>
+          </a>
+
+          <a href="/api/v1/docs/BTech_Project_Report_Edited.pdf" class="doc-card gsap-doc" target="_blank" rel="noopener">
+            <span class="doc-tag">B.TECH REPORT · 36 PAGES</span>
+            <h3>Complete Project Report</h3>
+            <p>Detailed 6-chapter B.Tech report covering epidemiology, architecture, mathematical formulation, results, and verification logs.</p>
+            <span class="doc-link">View PDF →</span>
+          </a>
+
+          <a href="/api/v1/docs/BTP_Presentation_12Slides.pdf" class="doc-card gsap-doc" target="_blank" rel="noopener">
+            <span class="doc-tag">EVALUATION DECK · 12 SLIDES</span>
+            <h3>Evaluation Presentation</h3>
+            <p>12-slide defense deck structured for Abhay Pratap Singh, Amban Singh, and Vimal Singh with embedded 350-DPI charts.</p>
+            <span class="doc-link">View Slides PDF →</span>
+          </a>
+
+          <a href="/api/v1/docs/BTP_Presentation_Script.pdf" class="doc-card gsap-doc" target="_blank" rel="noopener">
+            <span class="doc-tag">PRESENTER GUIDE · 6 PAGES</span>
+            <h3>3-Member Presentation Script</h3>
+            <p>Slide-by-slide Hinglish and Formal English delivery scripts divided cleanly across all three team members.</p>
+            <span class="doc-link">View Script PDF →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Department of Information Technology · UIET, CSJM University, Kanpur</strong>
+        <p>Abhay Pratap Singh (CSJMA23001390068) · Amban Singh (CSJMA23001390080) · Vimal Singh (CSJMA23001390108) · Supervised by Dr. Sanjeet Kumar</p>
+      </div>
+      <div class="footer-links">
+        <a href="/workstation">Workstation</a>
+        <a href="/api/health" target="_blank" rel="noopener">Health JSON</a>
+        <a href="/docs" target="_blank" rel="noopener">API Docs</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="/static/landing.js" defer></script>
+</body>
+</html>

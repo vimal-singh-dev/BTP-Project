@@ -1,140 +1,296 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#0b1923">
-  <meta name="description" content="Dual-Stream Embryology AI & Predictive Incubator Monitoring Platform.">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="description" content="Dual-Stream Embryology AI & Predictive Incubator Monitoring Clinical Decision Support Workstation.">
   <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
-  <title>Embryology AI | Clinical Decision Support</title>
+  <title>Embryology AI · Clinical Decision Support</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+
   <div class="app-shell">
-    <aside class="sidebar" aria-label="Main navigation">
+    <!-- Clinical Sidebar -->
+    <aside class="sidebar" aria-label="Primary navigation">
       <a class="brand" href="/">
-        <span class="brand-mark">e<span>·</span></span>
-        <span>embryology<span class="brand-sub">DUAL-STREAM AI</span></span>
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <circle cx="11" cy="11" r="3.2"></circle>
+            <path d="M16.5 7.5a6.5 6.5 0 0 1 0 9"></path>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">embryology<span class="brand-dot">.ai</span></span>
+          <span class="brand-sub">DUAL-STREAM CDSS</span>
+        </span>
       </a>
-      <div class="nav-label">CLINICAL WORKSPACE</div>
-      <a class="nav-item active" href="#overview"><span class="nav-icon">◫</span>Overview &amp; Queue</a>
-      <a class="nav-item" href="#inspector"><span class="nav-icon">◎</span>Embryo XAI Inspector</a>
-      <a class="nav-item" href="#telemetry"><span class="nav-icon">⌁</span>Incubator Monitor</a>
-      <a class="nav-item" href="#benchmarks"><span class="nav-icon">▤</span>Model Benchmarks</a>
-      <div class="side-bottom">
-        <div class="status-card">
-          <span class="pulse" id="ws-pulse"></span>
-          <div>
-            <strong id="model-status-title">Dual-Stream Active</strong>
-            <small id="model-status-sub">ONNX Runtime + XAI</small>
+
+      <div class="nav-group">
+        <div class="nav-label">CLINICAL WORKFLOW</div>
+        <a class="nav-item" href="/">
+          <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+          <span>Platform Home</span>
+        </a>
+        <a class="nav-item active" href="#overview" data-section="overview">
+          <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>Incubator Overview</span>
+        </a>
+        <a class="nav-item" href="#inspector" data-section="inspector">
+          <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>
+          <span>Embryo XAI &amp; Queue</span>
+        </a>
+        <a class="nav-item" href="#telemetry" data-section="telemetry">
+          <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <span>Telemetry &amp; Faults</span>
+        </a>
+        <a class="nav-item" href="#benchmarks" data-section="benchmarks">
+          <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="7" rx="1"/><rect x="12" y="6" width="3" height="11" rx="1"/><rect x="17" y="13" width="3" height="4" rx="1"/></svg>
+          <span>Validation Benchmarks</span>
+        </a>
+      </div>
+
+      <div class="side-meta">
+        <div class="engine-card">
+          <div class="engine-head">
+            <span class="pulse" id="ws-pulse"></span>
+            <strong id="model-status-title">Checking Engines…</strong>
+          </div>
+          <div class="engine-rows">
+            <div><span>Stream A</span><b id="side-stream-a">—</b></div>
+            <div><span>Stream B</span><b id="side-stream-b">—</b></div>
+            <div><span>Grad-CAM</span><b id="side-gradcam">—</b></div>
+            <div><span>Threshold τ</span><b id="side-tau">—</b></div>
           </div>
         </div>
-        <p>Embryology AI <span>v0.3.0</span></p>
+        <div class="side-foot">
+          <span>ONNX CPU Serving</span>
+          <span>v0.3.0</span>
+        </div>
       </div>
     </aside>
 
-    <main id="overview">
+    <div class="workspace">
+      <!-- Top Workstation Bar -->
       <header class="topbar">
-        <div class="breadcrumb">Clinical CDSS <span>/</span> Dual-Stream Workspace</div>
-        <div class="top-actions">
-          <span class="local-badge"><i></i> STREAM A + STREAM B</span>
-          <div class="avatar" aria-label="Embryologist workstation">E</div>
+        <div class="topbar-left">
+          <button type="button" class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle navigation">☰</button>
+          <div class="breadcrumb">
+            <span class="crumb-root">IVF Clinical Workstation</span>
+            <span class="crumb-sep">/</span>
+            <span class="crumb-unit">Unit INC-01</span>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span class="mode-pill" id="stream-a-badge">Stream A: Initializing</span>
+          <button type="button" class="theme-btn" id="theme-toggle" title="Switch Light / Lab Dark mode" aria-label="Toggle theme">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <span id="theme-label">Lab Dark</span>
+          </button>
+          <span class="ws-pill" id="ws-status-pill">
+            <span class="live-dot" id="live-dot"></span>
+            <span id="last-updated">Connecting…</span>
+          </span>
         </div>
       </header>
 
-      <div class="content">
-        <section class="page-heading">
-          <div>
-            <div class="eyebrow"><span class="eyebrow-dot"></span>HUMAN-IN-THE-LOOP CDSS <span class="slash">/</span> ONNX RUNTIME</div>
-            <h1>Embryo Assessment &amp; Incubator Safety</h1>
-            <p>Stream A (Hybrid CNN–Bi-LSTM + Grad-CAM) &amp; Stream B (LSTM Autoencoder Anomaly Monitor).</p>
+      <main class="content">
+        <!-- Overview & 5-Channel KPI Strip -->
+        <section id="overview" class="section-block">
+          <div class="page-heading">
+            <div>
+              <div class="eyebrow">HUMAN-IN-THE-LOOP CLINICAL DECISION SUPPORT · CPU ONNX RUNTIME</div>
+              <h1>Blastocyst Assessment &amp; Incubator Safety</h1>
+              <p>Joint Gardner grading, morphokinetic regression, and unsupervised 5-channel telemetry anomaly detection.</p>
+            </div>
+            <div class="quick-status" id="global-safety-pill">
+              <span class="safety-dot"></span>
+              <span>Chamber Nominal</span>
+            </div>
           </div>
-          <div class="updated"><span class="live-dot" id="live-dot"></span><span id="last-updated">Connecting…</span></div>
+
+          <section class="metrics" id="metrics" aria-label="Live 5-channel incubator readings">
+            <article class="metric-card"><div class="metric-top"><span class="metric-name">Temperature</span><span class="metric-symbol temp-symbol">°C</span></div><strong class="metric-value">—</strong><canvas class="sparkline" height="26"></canvas><div class="metric-foot"><span>Nominal</span><span>36.75–37.25 °C</span></div></article>
+            <article class="metric-card"><div class="metric-top"><span class="metric-name">Carbon Dioxide</span><span class="metric-symbol co2-symbol">CO₂</span></div><strong class="metric-value">—</strong><canvas class="sparkline" height="26"></canvas><div class="metric-foot"><span>Nominal</span><span>5.50–6.50 %</span></div></article>
+            <article class="metric-card"><div class="metric-top"><span class="metric-name">Oxygen</span><span class="metric-symbol o2-symbol">O₂</span></div><strong class="metric-value">—</strong><canvas class="sparkline" height="26"></canvas><div class="metric-foot"><span>Nominal</span><span>4.50–5.50 %</span></div></article>
+            <article class="metric-card"><div class="metric-top"><span class="metric-name">Humidity &amp; Door</span><span class="metric-symbol hum-symbol">RH</span></div><strong class="metric-value">—</strong><canvas class="sparkline" height="26"></canvas><div class="metric-foot"><span>Door Closed</span><span>80–100 %</span></div></article>
+            <article class="metric-card"><div class="metric-top"><span class="metric-name">Stream B Error (eₖ)</span><span class="metric-symbol ae-symbol">AE</span></div><strong class="metric-value">—</strong><canvas class="sparkline" height="26"></canvas><div class="metric-foot"><span>Threshold τ</span><span id="tau-label">—</span></div></article>
+          </section>
         </section>
 
-        <!-- Sensor Cards -->
-        <section class="metrics" id="metrics" aria-label="Latest incubator readings">
-          <article class="metric-card"><div class="metric-top"><span class="metric-name">Temperature</span><span class="metric-symbol temp-symbol">°C</span></div><strong class="metric-value">—</strong><div class="metric-foot"><span>Target</span><span>36.75–37.25 °C</span></div></article>
-          <article class="metric-card"><div class="metric-top"><span class="metric-name">Carbon dioxide</span><span class="metric-symbol co2-symbol">CO₂</span></div><strong class="metric-value">—</strong><div class="metric-foot"><span>Target</span><span>5.5–6.5 %</span></div></article>
-          <article class="metric-card"><div class="metric-top"><span class="metric-name">Oxygen</span><span class="metric-symbol o2-symbol">O₂</span></div><strong class="metric-value">—</strong><div class="metric-foot"><span>Target</span><span>4.5–5.5 %</span></div></article>
-          <article class="metric-card"><div class="metric-top"><span class="metric-name">Stream B Score (eₖ)</span><span class="metric-symbol hum-symbol">AE</span></div><strong class="metric-value">—</strong><div class="metric-foot"><span>Threshold τ</span><span id="tau-label">—</span></div></article>
-        </section>
-
-        <!-- Stream A: Upload + Interactive XAI Inspector -->
-        <section class="xai-grid" id="inspector">
+        <!-- Stream A: Upload, Transfer Queue & XAI Inspector -->
+        <section class="xai-grid section-block" id="inspector">
+          <!-- Left Column: Embryo Intake + Ranked Queue -->
           <div class="panel intake-panel">
             <div class="panel-heading compact">
-              <div><div class="section-kicker">STREAM A INFERENCE</div><h2>Analyze Embryo Frame</h2></div>
-              <span class="safe-tag" id="stream-a-badge">ONNX + XAI</span>
-            </div>
-            <form id="upload">
-              <div class="form-row">
-                <label class="field-label">Cycle Hash<input id="cycle-hash" name="cycle_hash" type="text" value="cycle-demo-01" required></label>
-                <label class="field-label">Well ID<input id="well-id" name="embryo_well_id" type="text" value="W01" required></label>
+              <div>
+                <div class="section-kicker">STREAM A · VISUAL MORPHOKINETICS</div>
+                <h2>Embryo Intake &amp; Transfer Queue</h2>
               </div>
-              <label class="dropzone" for="image-file">
-                <span class="upload-icon">↑</span>
-                <strong>Select embryo PNG, JPEG, or WebP</strong>
-                <span>ROI crop + CLAHE + EfficientNet-B3 Bi-LSTM</span>
+              <span class="tag-neutral">224×224 ROI + CLAHE</span>
+            </div>
+
+            <form id="upload" class="intake-form">
+              <div class="form-row">
+                <label class="field-label">
+                  <span>Cycle Identifier</span>
+                  <input id="cycle-hash" name="cycle_hash" type="text" value="cycle-demo-01" required>
+                </label>
+                <label class="field-label">
+                  <span>Well ID</span>
+                  <input id="well-id" name="embryo_well_id" type="text" value="W01" required>
+                </label>
+              </div>
+
+              <label class="dropzone" id="dropzone" for="image-file">
+                <img id="upload-preview" class="upload-preview" alt="Selected embryo preview" style="display:none;">
+                <div class="dropzone-copy" id="dropzone-copy">
+                  <div class="upload-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                  </div>
+                  <strong>Drop blastocyst frame or click to browse</strong>
+                  <span>PNG, JPEG, or WebP · Max 12 MB · Auto Hough/Otsu crop</span>
+                </div>
                 <input id="image-file" type="file" name="image" accept="image/png,image/jpeg,image/webp" required>
               </label>
+
               <div class="upload-actions">
                 <span id="file-name">No file selected</span>
-                <button id="upload-button" type="submit"><span>Run Stream A AI</span><span aria-hidden="true">→</span></button>
+                <button id="upload-button" type="submit" class="btn-primary">
+                  <span>Run Assessment</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </button>
               </div>
             </form>
+
             <div id="upload-status" class="upload-result" role="status" aria-live="polite"></div>
 
-            <!-- Ranked Transfer Queue -->
             <div class="queue-section">
-              <div class="panel-heading compact">
-                <div><div class="section-kicker">TRANSFER QUEUE</div><h3>Ranked Cycle Embryos</h3></div>
-                <button type="button" id="refresh-queue" class="btn-ghost">Refresh</button>
+              <div class="queue-toolbar">
+                <div class="segmented" role="tablist" aria-label="Queue scope">
+                  <button type="button" class="seg-btn active" id="tab-cycle" data-scope="cycle">Cycle Queue</button>
+                  <button type="button" class="seg-btn" id="tab-all" data-scope="all">All Recent</button>
+                </div>
+                <div class="queue-actions">
+                  <button type="button" id="export-csv-btn" class="btn-ghost" title="Download ranked queue as CSV">Export CSV</button>
+                  <button type="button" id="refresh-queue" class="btn-ghost">Refresh</button>
+                </div>
               </div>
+
+              <div class="queue-filters">
+                <input id="queue-search" type="search" placeholder="Filter by well, cycle, or grade…" aria-label="Filter embryos">
+                <select id="queue-status-filter" aria-label="Filter by review status">
+                  <option value="all">All Status</option>
+                  <option value="pending">Pending</option>
+                  <option value="approved">Approved</option>
+                  <option value="overridden">Overridden</option>
+                </select>
+              </div>
+
               <div class="table-wrap">
                 <table class="queue-table">
                   <thead>
-                    <tr><th>Well</th><th>Gardner</th><th>p_imp</th><th>tB (hpf)</th><th>Status</th></tr>
+                    <tr>
+                      <th>Well</th>
+                      <th>Cycle</th>
+                      <th>Gardner</th>
+                      <th>p_imp</th>
+                      <th>tB</th>
+                      <th>Review</th>
+                    </tr>
                   </thead>
                   <tbody id="queue-body">
-                    <tr><td colspan="5" class="muted-cell">Upload an embryo image to populate the ranked queue.</td></tr>
+                    <tr><td colspan="6" class="muted-cell">Loading assessments…</td></tr>
                   </tbody>
                 </table>
               </div>
             </div>
           </div>
 
-          <!-- Interactive XAI & Sign-off Panel -->
+          <!-- Right Column: Interactive XAI & Clinical Sign-Off -->
           <div class="panel xai-panel">
             <div class="panel-heading compact">
-              <div><div class="section-kicker">EXPLAINABLE AI (XAI)</div><h2>Grad-CAM &amp; Morphokinetics</h2></div>
-              <span class="safe-tag" id="xai-gardner-pill">No embryo selected</span>
+              <div>
+                <div class="section-kicker">EXPLAINABLE AI &amp; CLINICAL SIGN-OFF</div>
+                <h2>Morphology, Saliency &amp; Cleavage Kinetics</h2>
+              </div>
+              <div class="xai-header-pills">
+                <span class="tag-neutral" id="xai-mode-pill">No selection</span>
+                <span class="tag-accent" id="xai-gardner-pill">Gardner —</span>
+              </div>
+            </div>
+
+            <div class="xai-top-stats">
+              <div class="stat-pill">
+                <span>Gardner Score</span>
+                <strong id="xai-grade">—</strong>
+              </div>
+              <div class="stat-pill">
+                <span>Implantation (p_imp)</span>
+                <strong id="xai-imp">—</strong>
+              </div>
+              <div class="stat-pill">
+                <span>Focus QA (Laplacian)</span>
+                <strong id="xai-meta">—</strong>
+              </div>
+              <div class="stat-pill">
+                <span>CPU Latency</span>
+                <strong id="xai-latency">—</strong>
+              </div>
             </div>
 
             <div class="xai-visuals">
-              <div class="xai-image-box">
-                <div class="overlay-stage" id="overlay-stage">
-                  <img id="xai-orig" alt="Cropped embryo ROI" style="display:none;">
-                  <img id="xai-cam" alt="Grad-CAM saliency overlay" style="display:none; opacity:0.55;">
-                  <div id="xai-empty" class="xai-empty">Run inference or click an embryo in the queue to inspect Grad-CAM &amp; attention.</div>
+              <div class="xai-image-col">
+                <div class="view-tabs">
+                  <button type="button" class="view-tab active" data-view="overlay">Overlay</button>
+                  <button type="button" class="view-tab" data-view="split">Side-by-Side</button>
+                  <button type="button" class="view-tab" data-view="roi">ROI Only</button>
                 </div>
+
+                <div class="overlay-stage" id="overlay-stage" data-view="overlay">
+                  <div class="img-frame frame-orig">
+                    <img id="xai-orig" alt="Cropped embryo ROI" style="display:none;">
+                    <span class="frame-caption">Preprocessed ROI</span>
+                  </div>
+                  <div class="img-frame frame-cam">
+                    <img id="xai-cam" alt="Grad-CAM saliency overlay" style="display:none; opacity:0.55;">
+                    <span class="frame-caption">Grad-CAM (ICM)</span>
+                  </div>
+                  <div id="xai-empty" class="xai-empty">Select an embryo from the queue or upload a blastocyst frame to inspect Grad-CAM saliency and attention weights.</div>
+                </div>
+
                 <div class="cam-controls">
-                  <label class="toggle-label"><input type="checkbox" id="cam-toggle" checked> Grad-CAM Overlay</label>
-                  <label class="slider-label">Opacity <input type="range" id="cam-opacity" min="0" max="1" step="0.05" value="0.55"></label>
+                  <label class="toggle-label">
+                    <span><input type="checkbox" id="cam-toggle" checked> Show Grad-CAM</span>
+                    <span class="mono-val" id="opacity-val">55%</span>
+                  </label>
+                  <input type="range" id="cam-opacity" min="0" max="1" step="0.05" value="0.55" aria-label="Grad-CAM opacity">
                 </div>
               </div>
 
               <div class="xai-details">
-                <div class="stat-pills">
-                  <div class="stat-pill"><span>Gardner Grade</span><strong id="xai-grade">—</strong></div>
-                  <div class="stat-pill"><span>Implantation (p_imp)</span><strong id="xai-imp">—</strong></div>
-                  <div class="stat-pill"><span>Blur / Latency</span><strong id="xai-meta">—</strong></div>
+                <!-- Softmax Head Confidence Bars -->
+                <div class="probs-box">
+                  <div class="sub-label">Gardner Sub-Head Confidence (Softmax)</div>
+                  <div class="probs-grid" id="probs-grid">
+                    <div class="prob-group"><span>EXP (1–6)</span><div class="prob-bars" id="prob-exp"><small class="muted-inline">Awaiting inference</small></div></div>
+                    <div class="prob-group"><span>ICM (A/B/C)</span><div class="prob-bars" id="prob-icm"><small class="muted-inline">Awaiting inference</small></div></div>
+                    <div class="prob-group"><span>TE (A/B/C)</span><div class="prob-bars" id="prob-te"><small class="muted-inline">Awaiting inference</small></div></div>
+                  </div>
                 </div>
+
+                <!-- Morphokinetic Milestones -->
                 <div class="milestones-box">
-                  <div class="sub-label">Predicted Morphokinetic Milestones (hpf)</div>
+                  <div class="sub-label-row">
+                    <span class="sub-label">Predicted Morphokinetics (hpf)</span>
+                    <span class="ref-note">Zenodo Cohort Mean: 27.4 / 40.1 / 59.6 / 94.3 / 110.6h</span>
+                  </div>
                   <div class="mk-grid" id="mk-grid">
                     <div><span>t2</span><b>—</b></div>
                     <div><span>t4</span><b>—</b></div>
@@ -143,91 +299,115 @@
                     <div><span>tB</span><b>—</b></div>
                   </div>
                 </div>
+
+                <!-- Temporal Attention Chart -->
                 <div class="attn-box">
-                  <div class="sub-label">Additive Temporal Attention Profile (αₜ)</div>
-                  <canvas id="attn-chart" height="72"></canvas>
+                  <div class="sub-label-row">
+                    <span class="sub-label">Additive Temporal Attention (αₜ)</span>
+                    <span class="ref-note" id="attn-hover-val">Hover bar for weight</span>
+                  </div>
+                  <canvas id="attn-chart" height="84"></canvas>
                 </div>
               </div>
             </div>
 
-            <!-- Embryologist Sign-Off -->
+            <!-- Mandatory Human-in-the-Loop Sign-off -->
             <form id="signoff-form" class="signoff-box">
-              <div class="sub-label">Embryologist Clinical Sign-Off (Audit Logged)</div>
+              <div class="sub-label-row">
+                <span class="sub-label">Embryologist Clinical Sign-Off (Immutable Audit Log)</span>
+                <span class="ref-note" id="signoff-status">Select an assessment to review</span>
+              </div>
               <div class="signoff-row">
-                <input id="reviewer-name" type="text" placeholder="Dr. Name / ID" value="Dr. Embryologist" required>
-                <select id="signoff-decision">
+                <input id="reviewer-name" type="text" placeholder="Clinician Name / ID" value="Dr. Embryologist" required>
+                <select id="signoff-decision" aria-label="Review decision">
                   <option value="approved">Approve AI Grade</option>
                   <option value="overridden">Override Grade</option>
                 </select>
-                <input id="override-grade" type="text" placeholder="Override (e.g. 4AA)">
-                <input id="signoff-note" type="text" placeholder="Clinical note (optional)">
-                <button type="submit" id="signoff-btn" disabled>Sign Off</button>
+                <input id="override-grade" type="text" placeholder="New Grade (e.g. 4AA)" disabled>
+                <input id="signoff-note" type="text" placeholder="Clinical rationale / note (optional)">
+                <button type="submit" id="signoff-btn" class="btn-primary" disabled>Record Sign-Off</button>
               </div>
-              <div id="signoff-status" class="signoff-status"></div>
             </form>
           </div>
         </section>
 
         <!-- Stream B: Live Telemetry + Reconstruction Error -->
-        <section class="panel chart-panel" id="telemetry">
+        <section class="panel chart-panel section-block" id="telemetry">
           <div class="panel-heading">
             <div>
-              <div class="section-kicker">STREAM B · LIVE TELEMETRY &amp; LSTM AUTOENCODER</div>
-              <h2>Incubator Environment &amp; Anomaly Score (eₖ)</h2>
-              <p>Real-time 5-channel sensor stream + unsupervised reconstruction error against μ + 3σ threshold</p>
+              <div class="section-kicker">STREAM B · UNSUPERVISED LSTM AUTOENCODER</div>
+              <h2>Live Chamber Environment &amp; Reconstruction Error (eₖ)</h2>
+              <p>Top: Physical chamber telemetry (Temp, CO₂, O₂). Bottom: Sliding-window (W=30) squared Frobenius error vs. τ_alert = μ + 3σ.</p>
             </div>
-            <label class="scenario-label">Fault scenario
-              <select id="fault">
-                <option value="clear">Normal operation</option>
-                <option value="thermal_drift">Gradual thermal drift</option>
-                <option value="door_open">Door open excursion</option>
-                <option value="co2_drop">CO₂ regulator drop</option>
-                <option value="sensor_flatline">Temperature sensor fault</option>
+            <div class="fault-toolbar">
+              <div class="fault-pills" id="fault-pills" role="group" aria-label="Quick fault injection">
+                <button type="button" class="fault-pill active" data-fault="clear">Normal</button>
+                <button type="button" class="fault-pill" data-fault="thermal_drift">Thermal Drift</button>
+                <button type="button" class="fault-pill" data-fault="door_open">Door Open</button>
+                <button type="button" class="fault-pill" data-fault="co2_drop">CO₂ Drop</button>
+                <button type="button" class="fault-pill" data-fault="sensor_flatline">Flatline</button>
+              </div>
+              <select id="fault" class="sr-only-select" aria-label="Fault scenario">
+                <option value="clear">Normal Operation</option>
+                <option value="thermal_drift">Gradual Thermal Drift</option>
+                <option value="door_open">Door-Open Excursion</option>
+                <option value="co2_drop">CO₂ Regulator Drop</option>
+                <option value="sensor_flatline">Temperature Sensor Flatline</option>
               </select>
-            </label>
+            </div>
           </div>
+
           <div class="chart-area">
-            <canvas id="chart" aria-label="Telemetry and anomaly score chart"></canvas>
-            <div id="chart-empty" class="chart-empty">Waiting for telemetry data…</div>
+            <canvas id="chart" aria-label="Telemetry and Stream B reconstruction error chart"></canvas>
+            <div id="chart-tooltip" class="chart-tooltip" style="display:none;"></div>
+            <div id="chart-empty" class="chart-empty">Waiting for telemetry stream…</div>
           </div>
+
           <div class="chart-footer">
             <div class="legend">
-              <span><i class="line-temp"></i>Temperature</span>
-              <span><i class="line-co2"></i>CO₂</span>
-              <span><i class="line-o2"></i>O₂</span>
+              <span><i class="line-temp"></i>Temp (°C)</span>
+              <span><i class="line-co2"></i>CO₂ (%)</span>
+              <span><i class="line-o2"></i>O₂ (%)</span>
               <span><i class="line-ae"></i>AE Error (eₖ)</span>
+              <span><i class="line-tau"></i>Threshold (τ_alert)</span>
             </div>
-            <span class="chart-note">Last <b id="reading-count">0</b> readings · WebSocket + polling</span>
+            <span class="chart-note">Buffer: <b id="reading-count">0</b> samples (10s cadence) · Hover plot to inspect values</span>
           </div>
         </section>
 
-        <!-- Alerts & Verified Model Benchmarks -->
-        <section class="lower-grid" id="benchmarks">
+        <!-- Alerts & Model Benchmarks -->
+        <section class="lower-grid section-block" id="benchmarks">
           <div class="panel alerts-panel">
             <div class="panel-heading compact">
-              <div><div class="section-kicker">STREAM B EVENT LOG</div><h2>Recent Anomaly Alerts</h2></div>
+              <div>
+                <div class="section-kicker">DUAL-GATE SAFETY LOG</div>
+                <h2>Recent Anomaly Alerts</h2>
+              </div>
               <span id="alert-count" class="count-badge">0</span>
             </div>
             <div id="alerts" class="alerts-list">
-              <div class="empty-state"><span class="empty-icon">✓</span><div><strong>All clear</strong><p>No anomalies recorded.</p></div></div>
+              <div class="empty-state"><span class="empty-icon">✓</span><div><strong>Chamber Nominal</strong><p>No guardrail or 3σ autoencoder anomalies recorded.</p></div></div>
             </div>
           </div>
 
           <div class="panel benchmarks-panel">
             <div class="panel-heading compact">
-              <div><div class="section-kicker">EVALUATION METRICS</div><h2>Verified Model Benchmarks</h2></div>
-              <span class="safe-tag">HELD-OUT EVAL</span>
+              <div>
+                <div class="section-kicker">OFFLINE EVALUATION ARTIFACTS</div>
+                <h2>Verified Model Benchmarks</h2>
+              </div>
+              <span class="tag-neutral">ONNX CPU SERVING</span>
             </div>
-            <div id="benchmarks-body" class="benchmarks-body">Loading model evaluation reports…</div>
+            <div id="benchmarks-body" class="benchmarks-body">Loading evaluation reports…</div>
           </div>
         </section>
 
         <footer class="disclaimer">
-          <span class="info-icon">i</span>
-          <p><strong>Clinical Decision Support Prototype.</strong> Stream A is trained on Kromp et al. (2,344 blastocysts) and Zenodo (704 TLI trajectories); Stream B monitors simulated incubator telemetry. Requires prospective clinical validation prior to patient care.</p>
+          <span class="info-icon" aria-hidden="true">i</span>
+          <p><strong>Academic Research &amp; Clinical Decision Support Prototype.</strong> Stream A trained on Kromp et al. (2,344 Figshare blastocysts across 851 patients under zero-leakage StratifiedGroupKFold) and Gomez et al. (389 complete Zenodo TLI trajectories). Stream B monitors 5-channel PID telemetry. Not cleared as a standalone medical device.</p>
         </footer>
-      </div>
-    </main>
+      </main>
+    </div>
   </div>
   <script src="/static/app.js" defer></script>
 </body>

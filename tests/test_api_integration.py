@@ -26,6 +26,19 @@ def test_full_api_workflow():
     with TestClient(app) as client:
         r = client.get("/")
         assert r.status_code == 200
+        assert "three-canvas" in r.text
+
+        rw = client.get("/workstation")
+        assert rw.status_code == 200
+        assert "Blastocyst Assessment" in rw.text
+
+        rc = client.get("/api/v1/charts/fig_stream_a_heatmap.png")
+        assert rc.status_code == 200
+        assert client.get("/api/v1/charts/not_allowed.png").status_code == 404
+
+        rd = client.get("/api/v1/docs/Embryology_AI_Research_Paper.pdf")
+        assert rd.status_code == 200
+        assert client.get("/api/v1/docs/secret.pdf").status_code == 404
 
         h = client.get("/api/health").json()
         assert h["status"] == "ok"
