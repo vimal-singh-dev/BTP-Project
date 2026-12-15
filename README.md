@@ -9,6 +9,7 @@
 [![ONNX Runtime](https://img.shields.io/badge/ONNX%20Runtime-CPU%20Serving-005CED?logo=onnx&logoColor=white)](https://onnxruntime.ai/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-REST%20%2B%20WebSocket-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![Tests](https://img.shields.io/badge/Pytest-6%2F6%20Passing-2EA44F?logo=pytest&logoColor=white)](tests/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Research Paper](https://img.shields.io/badge/Research%20Paper-PDF%20(42%20Pages)-B31B1B?logo=adobeacrobatreader&logoColor=white)](Embryology_AI_Research_Paper.pdf)
 
 </div>
@@ -216,3 +217,9 @@ All 6 unit & FastAPI integration tests in [tests/test_ml_and_telemetry.py](tests
 | **Abhay Pratap Singh** | `CSJMA23001390068` |
 | **Amban Singh** | `CSJMA23001390080` |
 | **Vimal Singh** | `CSJMA23001390108` |
+
+---
+
+## License
+
+This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
